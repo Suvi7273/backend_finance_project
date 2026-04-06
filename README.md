@@ -102,14 +102,3 @@ All protected routes require an authorization header formatted exactly like this
 3. **Stateless JWTs:** The authentication system strictly uses short-lived JSON Web Tokens (which expire after 7 days). We bypassed a refresh token rotation mechanism for the sake of simplicity.
 
 ---
-
-## Tradeoffs Considered
-
-- **Soft vs Hard Deletes:** We opted for "soft deletes" (via an `is_deleted` flag) for both user accounts and financial records. 
-  * *Tradeoff:* While this safely preserves historical integrity and protects against accidental data loss, it adds a slight technical debt as every single read query must carefully filter out `WHERE is_deleted = 0`.
-- **Direct vs Paginated Payloads:** The `listRecords` endpoint returns every single matching dataset in one payload without any cursor or offset pagination bounds. 
-  * *Tradeoff:* This vastly streamlines frontend ingestion when data sets are small. However, as the table eventually grows to tens of thousands of records, throwing the entirety of the matches into memory could strain both the backend and client network speeds.
-- **Flat vs Pivoted SQL Output:** Our `getMonthlyTrends` API returns raw, un-pivoted tabular rows directly from the SQL engine. 
-  * *Tradeoff:* It ensures backend performance is extremely fast and the controller logic stays pristine. Conversely, this places slightly more burden on the client/frontend developer who might need to map and pivot it specifically for charting visualization libraries.
-- **Monolithic Controllers over Services:** We placed all functional business logic directly inside the Express controller files route by route. 
-  * *Tradeoff:* Bypassing a dedicated "Service Context" layer keeps this specific sized project remarkably easy to read and navigate. The drawback is that if the logic were to become vastly more complex, these controllers risk becoming unwieldy.
