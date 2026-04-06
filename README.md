@@ -6,7 +6,7 @@ Welcome to the Finance Dashboard Backend! This is a clean, role-based REST API d
 
 ---
 
-## 🚀 Setup & Installation
+## Setup & Installation
 
 Follow these steps to get the project running locally:
 
@@ -50,7 +50,7 @@ Once the database is seeded successfully, you can immediately log in using:
 
 ---
 
-## 📖 API Reference
+## API Reference
 
 All protected routes require an authorization header formatted exactly like this:
 `Authorization: Bearer <your-jwt-token>`
@@ -95,7 +95,7 @@ All protected routes require an authorization header formatted exactly like this
 
 ---
 
-## 🧠 Assumptions Made
+## Assumptions Made
 
 1. **Role Trust on Signup:** We assume that the role requested during registration can be universally trusted. In a secure production environment, a public REST endpoint should only ever provision standard "viewer" accounts; promoting them to analysts or admins would be a manual operational step. We're permitting open role definitions here entirely to simplify your testing process!
 2. **Immediate Activation:** We skipped implementing an email delivery and verification loop. New accounts become active and can log in the exact moment after registration succeeds.
@@ -103,7 +103,7 @@ All protected routes require an authorization header formatted exactly like this
 
 ---
 
-## ⚖️ Tradeoffs Considered
+## Tradeoffs Considered
 
 - **Soft vs Hard Deletes:** We opted for "soft deletes" (via an `is_deleted` flag) for both user accounts and financial records. 
   * *Tradeoff:* While this safely preserves historical integrity and protects against accidental data loss, it adds a slight technical debt as every single read query must carefully filter out `WHERE is_deleted = 0`.
